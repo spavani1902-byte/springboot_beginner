@@ -20,7 +20,7 @@ function getAndDisplayNextRandomUser() {
 }
 
 // Fetch users only once
-fetch("http://localhost:8080/api/users")
+fetch("/api/users")
     .then(function (res) {
         return res.json();
     })
