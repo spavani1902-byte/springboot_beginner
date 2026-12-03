@@ -1,3 +1,5 @@
+var users = [];
+
 function displayUser(user) {
     document.getElementById("userImage").src = user.image;
     document.getElementById("userName").textContent = user.name;
@@ -5,18 +7,27 @@ function displayUser(user) {
 }
 
 function getAndDisplayNextRandomUser() {
-    fetch("http://localhost:8080/api/users")
-        .then(function (res) {
-            return res.json();
-        })
-        .then(function (data) {
 
-            var randomIndex = Math.floor(Math.random() * data.length);
-            var userData = data[randomIndex];
+    if (users.length === 0) {
+        console.log("Users are not loaded yet");
+        return;
+    }
 
-            displayUser(userData);
-        })
-        .catch(function (err) {
-            console.error("Error fetching user:", err);
-        });
+    var randomIndex = Math.floor(Math.random() * users.length);
+    var userData = users[randomIndex];
+
+    displayUser(userData);
 }
+
+// Fetch users only once
+fetch("http://localhost:8080/api/users")
+    .then(function (res) {
+        return res.json();
+    })
+    .then(function (data) {
+        users = data;
+        getAndDisplayNextRandomUser();
+    })
+    .catch(function (err) {
+        console.error("Error fetching users:", err);
+    });
