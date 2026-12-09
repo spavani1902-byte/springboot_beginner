@@ -1,3 +1,4 @@
+
 package com.pavani.WebProject.services;
 
 import java.util.*;
@@ -14,11 +15,7 @@ public class UserService {
         allUsers = new ArrayList<>();
         allUsers.add(new User("Alice", "Female", "/img/jane.png", 1));
         allUsers.add(new User("Bob", "Male", "/img/john.png", 2));
-<<<<<<< HEAD
-        allUsers.add(new User("Charlie", "Male", "/img/mike.png", 3));
-=======
         allUsers.add(new User("charlie", "Male", "/img/charlie.png", 3));
->>>>>>> 6270b004c65f545ef920cf29883f87f83b4b74ff
     }
 
     public List<User> getAllUsers() {
@@ -56,6 +53,7 @@ public class UserService {
             User u = allUsers.get(i);
             if (u.getId() == id) {
                 allUsers.remove(i);
+                return;
             }
         }
     }
