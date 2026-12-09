@@ -14,6 +14,7 @@ public class UserService {
         allUsers = new ArrayList<>();
         allUsers.add(new User("Alice", "Female", "/img/jane.png", 1));
         allUsers.add(new User("Bob", "Male", "/img/john.png", 2));
+        allUsers.add(new User("Charlie", "Male", "/img/mike.png", 3));
     }
 
     public List<User> getAllUsers() {
